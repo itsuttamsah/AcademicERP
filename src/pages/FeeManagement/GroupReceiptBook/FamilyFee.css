@@ -1,0 +1,162 @@
+.family-fee-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.family-fee-header {
+  margin-bottom: 16px;
+}
+.family-fee-header h1 {
+  margin: 0 0 6px;
+  font-size: 24px;
+}
+.family-fee-header p {
+  margin: 0;
+  color: #475569;
+}
+.family-fee-tab-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.family-fee-tab-panel {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px;
+}
+.family-fee-collect-grid {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 20px;
+}
+.family-fee-form-panel,
+.family-fee-summary-panel {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 18px;
+}
+.family-fee-form-field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 14px;
+}
+.family-fee-form-field label {
+  font-size: 13px;
+  margin-bottom: 6px;
+  color: #475569;
+  font-weight: 600;
+}
+.family-fee-form-field input,
+.family-fee-form-field select,
+.family-fee-form-field textarea {
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 14px;
+  color: #0f172a;
+  background: #ffffff;
+}
+.family-fee-form-field textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+.family-fee-action-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.family-fee-btn {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.family-fee-btn-primary {
+  background: #0284c7;
+  color: white;
+}
+.family-fee-btn-secondary {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+.family-fee-summary-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+.family-fee-summary-card h3 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: #334155;
+}
+.family-fee-summary-card p {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f172a;
+}
+.family-fee-children-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.family-fee-child-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.family-fee-child-meta {
+  display: grid;
+  gap: 4px;
+}
+.family-fee-child-meta span {
+  color: #475569;
+  font-size: 13px;
+}
+.family-fee-child-meta strong {
+  display: block;
+  color: #0f172a;
+  font-size: 14px;
+}
+.family-fee-children-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #334155;
+  margin-bottom: 10px;
+}
+.family-fee-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+}
+.family-fee-table th,
+.family-fee-table td {
+  border: 1px solid #e2e8f0;
+  padding: 10px 12px;
+  text-align: left;
+}
+.family-fee-table th {
+  background: #f8fafc;
+  font-size: 13px;
+  color: #334155;
+}
+.family-fee-table tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+@media (max-width: 950px) {
+  .family-fee-collect-grid {
+    grid-template-columns: 1fr;
+  }
+}

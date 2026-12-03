@@ -1,0 +1,72 @@
+/* ============================================================
+   Employee Manual Attendance — sticky stacking
+   ------------------------------------------------------------
+   Layer 1: label row (Date / Department / Shift labels)
+            -> sticks right below the page's tab-nav
+   Layer 2: controls row (fields + search + import/reset/save)
+            -> sticks right below the label row
+   Layer 3: table header row
+            -> sticks right below the controls row
+
+   Row heights are measured at runtime (ResizeObserver) and
+   published as CSS variables, same technique used for the
+   Fee Mapping tabs (see --feemapping-controls-height in
+   index.css) — kept separate here so the two features never
+   fight over the same variables.
+   ============================================================ */
+
+:root {
+  --ea-label-row-height: 28px;
+  --ea-controls-row-height: 56px;
+}
+
+/* This page's own .tab-nav is the first 40px of the content scroll area. */
+.ea-label-row-sticky {
+  position: sticky;
+  top: 40px;
+  z-index: 32;
+  background: var(--white);
+}
+
+.ea-controls-row-sticky {
+  position: sticky;
+  top: calc(40px + var(--ea-label-row-height));
+  z-index: 31;
+  background: var(--white);
+}
+
+/* `top: 0`, not a page-offset calc() — see the comment above
+   `.sticky-thead th` in index.css for why: this thead lives inside
+   `.data-table-container`, which has `overflow-x: auto` paired with
+   `overflow-y: visible`; browsers force that `visible` to `auto` too,
+   making the container (not the page viewport) the sticky reference
+   frame. Pair this with `.ea-sticky-scroll` on the same
+   `.data-table-container` div, which gives it a real bounded max-height
+   so `top: 0` sticks correctly within it. */
+.ea-sticky-thead th {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.ea-sticky-scroll {
+  max-height: calc(100vh - (40px + var(--ea-label-row-height) + var(--ea-controls-row-height)) - 16px);
+  overflow-y: auto;
+}
+
+/* ── Late time indicator ──────────────────────────────────────────── */
+/* Applied to the time <input> when the teacher's check-in time is    */
+/* later than the shift's configured start_time.                      */
+.time-late {
+  border: 2px solid #ef4444 !important;
+  border-radius: 20px !important;
+  background: #fef2f2 !important;
+  color: #dc2626 !important;
+  font-weight: 600 !important;
+  animation: late-pulse 2s ease-in-out infinite;
+}
+
+@keyframes late-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.0); }
+  50%       { box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.2); }
+}

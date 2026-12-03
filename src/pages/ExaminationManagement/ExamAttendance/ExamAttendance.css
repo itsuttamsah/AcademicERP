@@ -1,0 +1,530 @@
+/* ═══════════════════════════════════════════════════════════════
+   EXAM ATTENDANCE  –  ExamAttendance.css
+   Premium design matching project theme (light, #0583ad primary)
+═══════════════════════════════════════════════════════════════ */
+
+/* ── Root Container ──────────────────────────────────────────── */
+.ea-root {
+  padding: 20px 24px 40px;
+  max-width: 1400px;
+  animation: ea-fade-in 0.4s ease;
+}
+
+@keyframes ea-fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Header ──────────────────────────────────────────────────── */
+.ea-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.ea-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ea-header-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #0583ad22, #6366f122);
+  border: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0583ad;
+  flex-shrink: 0;
+}
+
+.ea-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0;
+}
+
+.ea-sub {
+  font-size: 12px;
+  color: #94a3b8;
+  margin: 2px 0 0;
+}
+
+/* ── Filter / Controls Bar ───────────────────────────────────── */
+.ea-controls {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 0 0 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.ea-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 170px;
+}
+
+.ea-field label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.ea-select,
+.ea-date {
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background: #fff;
+  color: #1e293b;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.ea-select:focus,
+.ea-date:focus {
+  border-color: #0583ad;
+  box-shadow: 0 0 0 3px rgba(5, 131, 173, 0.12);
+}
+
+.ea-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 30px;
+}
+
+/* ── Buttons ─────────────────────────────────────────────────── */
+.ea-btn {
+  height: 36px;
+  padding: 0 20px;
+  border-radius: 6px;
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.ea-btn-primary {
+  background: var(--primary, #0583ad);
+  color: #fff;
+}
+
+.ea-btn-primary:hover:not(:disabled) {
+  background: var(--primary-hover, #056c8f);
+  box-shadow: 0 2px 8px rgba(5, 131, 173, 0.25);
+}
+
+.ea-btn-success {
+  background: var(--green, #10b981);
+  color: #fff;
+}
+
+.ea-btn-success:hover:not(:disabled) {
+  background: var(--green-hover, #059669);
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
+}
+
+.ea-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ea-btn-outline {
+  background: #fff;
+  color: var(--primary, #0583ad);
+  border: 1px solid #e2e8f0;
+}
+
+.ea-btn-outline:hover:not(:disabled) {
+  background: #f0f9ff;
+  border-color: var(--primary, #0583ad);
+}
+
+/* ── Import Label (File trigger) ─────────────────────────────── */
+.ea-import-label {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 6px;
+  border: 1px dashed #cbd5e1;
+  background: #f8fafc;
+  color: #0583ad;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+}
+
+.ea-import-label:hover {
+  border-color: #0583ad;
+  background: #f0f9ff;
+}
+
+/* ── Tab Section Titles ──────────────────────────────────────── */
+.ea-section-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ea-section-title::before {
+  content: '';
+  width: 3px;
+  height: 18px;
+  border-radius: 2px;
+  background: #0583ad;
+}
+
+/* ── Table Inline Inputs ─────────────────────────────────────── */
+.ea-status-select {
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 5px;
+  background: #fff;
+  color: #1e293b;
+  font-size: 12.5px;
+  outline: none;
+  width: 100%;
+  max-width: 120px;
+  transition: border-color 0.2s;
+}
+
+.ea-status-select:focus {
+  border-color: #0583ad;
+}
+
+.ea-remarks-input {
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 5px;
+  background: #fff;
+  color: #1e293b;
+  font-size: 12.5px;
+  outline: none;
+  width: 100%;
+  transition: border-color 0.2s;
+}
+
+.ea-remarks-input:focus {
+  border-color: #0583ad;
+}
+
+.ea-numeric-input {
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 5px;
+  background: #fff;
+  color: #1e293b;
+  font-size: 12.5px;
+  outline: none;
+  width: 80px;
+  text-align: center;
+  transition: border-color 0.2s;
+}
+
+.ea-numeric-input:focus {
+  border-color: #0583ad;
+}
+
+/* ── Action Row (below table) ────────────────────────────────── */
+.ea-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #f1f5f9;
+}
+
+/* ── Empty State ─────────────────────────────────────────────── */
+.ea-empty {
+  text-align: center;
+  padding: 48px 24px;
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+.ea-empty-icon {
+  font-size: 40px;
+  margin-bottom: 12px;
+  opacity: 0.4;
+}
+
+/* ── Report Filters (extra date range) ───────────────────────── */
+.ea-date-separator {
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 5px;
+  font-size: 12px;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+/* ── Bulk Attendance – Controls Row 2 (Search + Actions) ─────── */
+.ea-controls-row-2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.ea-row-2-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+
+
+/* ── Total Days Input ────────────────────────────────────────── */
+.ea-total-days-input {
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background: #fff;
+  color: #1e293b;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  outline: none;
+  width: 100%;
+}
+
+.ea-total-days-input::-webkit-inner-spin-button,
+.ea-total-days-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.ea-total-days-input[type=number] {
+  -moz-appearance: textfield;
+}
+
+/* ── Present Day Input (in-table) ────────────────────────────── */
+.ea-present-input {
+  width: 90px;
+  font-weight: 600;
+  color: #0583ad;
+  border-color: #e2e8f0;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.ea-present-input:focus {
+  border-color: #0583ad;
+  box-shadow: 0 0 0 3px rgba(5, 131, 173, 0.12);
+  background: #f0f9ff;
+}
+
+/* ── Absent Day Cell (auto-calculated, read-only badge) ──────── */
+.ea-absent-cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 6px;
+  background: #fef2f2;
+  color: #dc2626;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid #fecaca;
+  user-select: none;
+}
+
+/* ── Action Buttons (Save/Reset) ─────────────────────────────── */
+.btn-save,
+.btn-reset {
+  height: 36px;
+  padding: 0 20px;
+  border-radius: 6px;
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.2s, box-shadow 0.2s, color 0.2s, opacity 0.2s, border-color 0.2s;
+  white-space: nowrap;
+  min-width: 80px;         /* prevents width jump when text changes */
+  justify-content: center; /* keep text centred at fixed width */
+  user-select: none;
+}
+
+.btn-save {
+  background: var(--primary, #0583ad);
+  color: #fff;
+}
+
+.btn-save:hover:not(:disabled) {
+  background: var(--primary-hover, #056c8f);
+  box-shadow: 0 2px 8px rgba(5, 131, 173, 0.25);
+}
+
+.btn-save:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-reset {
+  background: #fff;
+  color: #64748b;
+  border: 1px solid #e2e8f0;
+}
+
+.btn-reset:hover:not(:disabled) {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+.btn-reset:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .ea-root {
+    padding: 12px 12px 30px;
+  }
+
+  .ea-controls {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px 14px;
+  }
+
+  .ea-field {
+    min-width: 100%;
+  }
+
+  .ea-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ea-controls-row-2 {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 10px 14px;
+  }
+
+  .ea-search-box {
+    max-width: 100%;
+  }
+
+  .ea-row-2-actions {
+    justify-content: flex-end;
+  }
+}
+
+/* ── Sticky Table Headers ────────────────────────────────────── */
+.data-table-container .data-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #f8fafc !important; /* solid background so scrolling rows pass underneath invisibly */
+  box-shadow: inset 0 -1px 0 #cbd5e1; /* crisp border separator */
+}
+
+/* ── Print Media Styles ──────────────────────────────────────── */
+@media print {
+  /* Hide typical shell layout elements, nav, filters, and print trigger */
+  .no-print,
+  .tab-nav,
+  .sidebar,
+  .top-navbar,
+  .navbar,
+  .ea-header,
+  .report-mode-toggle,
+  .ea-controls {
+    display: none !important;
+  }
+
+  /* Reset outer layouts to print clean page content only */
+  body, html, #root, .module-container, .sub-tab-content, .ea-root, .data-table-wrap {
+    background: #fff !important;
+    color: #000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+    width: 100% !important;
+    box-shadow: none !important;
+  }
+
+  /* Ensure the printed header is displayed */
+  .ea-print-header {
+    display: block !important;
+  }
+
+  /* Table layout for A4 page width */
+  .data-table-container {
+    overflow: visible !important;
+    height: auto !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .data-table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    font-size: 11px !important;
+  }
+
+  .data-table th, 
+  .data-table td {
+    padding: 6px 8px !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #0f172a !important;
+  }
+
+  .data-table th {
+    background: #f1f5f9 !important;
+    font-weight: 700 !important;
+  }
+
+  /* Keep colors and background fills visible in printed/PDF documents */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+
+

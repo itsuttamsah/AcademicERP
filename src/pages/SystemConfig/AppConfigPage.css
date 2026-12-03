@@ -1,0 +1,116 @@
+.employee-config-table .data-table-wrap {
+  margin: 0 20px;
+}
+
+.employee-config-table .data-table-container {
+  max-height: calc(100vh - 250px);
+}
+
+.employee-config-table .data-table {
+  min-width: 900px;
+}
+
+.employee-config-table .data-table thead tr th {
+  background: var(--gray-header, #f5f9fb);
+  color: var(--text-mid, #526773);
+  font-size: 13px;
+  text-transform: none;
+}
+
+.employee-config-table .data-table tbody tr td {
+  color: var(--text-dark, #173042);
+  font-size: 14px;
+}
+
+.employee-config-parent {
+  font-weight: 700;
+}
+
+.employee-config-child {
+  display: inline-block;
+  padding-left: 16px;
+}
+
+.employee-config-table .data-table tbody tr td:not(:first-child) {
+  text-align: center;
+}
+
+/* Toolbar row: Web/Mobile toggle left, search right */
+.employee-config-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 20px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.employee-config-platforms {
+  display: flex;
+  gap: 0;
+}
+
+
+.employee-config-platform {
+  min-width: 100px;
+  padding: 7px 18px;
+  border: 1px solid var(--gray-border, #dce6eb);
+  background: var(--white, #fff);
+  color: var(--text-mid, #526773);
+  cursor: pointer;
+  font: inherit;
+  text-transform: capitalize;
+}
+
+.employee-config-platform:first-child {
+  border-radius: 4px 0 0 4px;
+}
+
+.employee-config-platform:last-child {
+  border-radius: 0 4px 4px 0;
+}
+
+.employee-config-platform.is-active {
+  background: var(--primary, #0583ad);
+  border-color: var(--primary, #0583ad);
+  color: var(--white, #fff);
+}
+
+.employee-config-switch {
+  width: 38px;
+  height: 20px;
+  padding: 2px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--text-light, #8a9aa3);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  transition: background 0.15s ease;
+}
+
+.employee-config-switch.is-on {
+  background: var(--primary, #0583ad);
+  justify-content: flex-end;
+}
+
+.employee-config-switch span {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--white, #fff);
+  display: block;
+}
+
+.employee-config-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px 20px 28px;
+}
+
+.employee-config-switch:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

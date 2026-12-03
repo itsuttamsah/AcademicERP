@@ -1,0 +1,37 @@
+.projected-items-modal-backdrop {
+  position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45);
+  display: flex; justify-content: center; align-items: center; z-index: 1000;
+}
+.projected-items-modal-content {
+  background: #fff; border-radius: 8px; border: 2px solid #bae6fd; width: 480px;
+  max-width: 92%; max-height: 90vh; overflow-y: auto; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+  padding: 22px; position: relative;
+}
+.projected-items-modal-close {
+  position: absolute; top: 10px; right: 12px; background: transparent; border: none;
+  font-size: 22px; line-height: 1; color: #64748b; cursor: pointer; padding: 2px 6px;
+}
+.projected-items-modal-close:hover { color: #0f172a; }
+.fee-info-modal-title { margin: 0 0 1px 0; font-size: 16px; font-weight: 700; color: #0284c7; }
+.projected-items-modal-subtitle { margin: 0 0 1px 0; font-size: 12.5px; line-height: 1.5; color: #64748b; }
+.projected-items-modal-body { max-height: 50vh; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 6px; margin-bottom: 14px; }
+.projected-month-group { border-bottom: 1px solid #e2e8f0; }
+.projected-month-group:last-child { border-bottom: none; }
+.projected-month-heading {
+  display: flex; align-items: center; gap: 8px; padding: 8px 14px; background: #f8fafc;
+  font-size: 12.5px; font-weight: 700; color: #0f172a; text-transform: uppercase; letter-spacing: 0.02em;
+}
+.projected-item-row { display: flex; align-items: center; gap: 10px; padding: 8px 14px; font-size: 13px; color: #1e293b; cursor: pointer; }
+.projected-item-row:hover { background: #f1f5f9; }
+.projected-item-row input[type="checkbox"] { width: 15px; height: 15px; cursor: pointer; flex-shrink: 0; }
+.projected-item-name { flex: 1; }
+.projected-item-amount { font-weight: 600; color: #0284c7; font-variant-numeric: tabular-nums; }
+.projected-items-modal-footer { display: flex; align-items: center; gap: 8px; padding-top: 6px; border-top: 1px solid #e2e8f0; }
+.projected-items-total-label { font-size: 13px; color: #475569; font-weight: 600; }
+.projected-items-total-val { font-size: 15px; font-weight: 700; color: #00aa55; margin-right: auto; }
+.projected-items-modal-actions { display: flex; gap: 8px; }
+@media (max-width: 640px) {
+  .projected-items-modal-content { width: 92%; }
+  .projected-items-modal-footer { flex-wrap: wrap; }
+  .projected-items-total-val { margin-right: 0; flex-basis: 100%; }
+}

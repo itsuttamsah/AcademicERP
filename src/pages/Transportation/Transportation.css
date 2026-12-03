@@ -1,0 +1,89 @@
+.transportation-screen .transportation-page-header {
+  display: none;
+}
+
+.module-container.transportation-page {
+  padding: 0 !important;
+}
+
+.transportation-content {
+  padding: 16px 20px 20px 20px;
+  box-sizing: border-box;
+}
+
+.transportation-page .form-section {
+  padding: 16px 20px 20px 20px;
+  box-sizing: border-box;
+}
+
+.transportation-page .form-btn-row svg {
+  display: none;
+}
+
+.transportation-form-page {
+  min-height: calc(100vh - 100px);
+}
+
+.form-page-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.form-page-header h2 {
+  margin: 0;
+  color: var(--text-dark);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.transportation-stops-section {
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--gray-border);
+}
+
+.transportation-section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.transportation-section-title h3 {
+  margin: 0;
+  color: var(--text-dark);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.transportation-section-title span {
+  color: var(--text-light);
+  font-size: 12px;
+}
+
+@media (max-width: 900px) {
+  .transportation-content {
+    padding: 16px 12px 0;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .bus-pass-card-print-target,
+  .bus-pass-card-print-target * {
+    visibility: visible !important;
+  }
+  .bus-pass-card-print-target {
+    position: fixed !important;
+    left: 50% !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    box-shadow: none !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}

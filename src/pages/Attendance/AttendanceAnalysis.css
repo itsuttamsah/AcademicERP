@@ -1,0 +1,217 @@
+/* ═══════════════════════════════════════════════════════════════
+   ATTENDANCE ANALYSIS  –  AttendanceAnalysis.css
+   Medhavan Academia ERP Standard Theme & Layout
+═══════════════════════════════════════════════════════════════ */
+
+.attendance-analysis-page {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ── Height Standard (Strict 34px for buttons, inputs, dropdowns) ── */
+.attendance-analysis-page .analysis-filter-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 0;
+}
+
+.attendance-analysis-page .analysis-filter-group {
+  display: flex;
+  flex-direction: column;
+  min-width: 170px;
+}
+
+.attendance-analysis-page .analysis-filter-group label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #475569;
+  margin-bottom: 4px;
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.attendance-analysis-page .analysis-filter-group label .req {
+  color: #dc2626;
+  margin-left: 2px;
+}
+
+.attendance-analysis-page .analysis-select,
+.attendance-analysis-page .analysis-input {
+  width: 100%;
+  height: 34px !important;
+  min-height: 34px !important;
+  max-height: 34px !important;
+  padding: 0 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  font-size: 13px;
+  color: #334155;
+  background: #fff;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.15s;
+}
+
+.attendance-analysis-page .analysis-select:focus,
+.attendance-analysis-page .analysis-input:focus {
+  border-color: var(--primary, #0583ad);
+}
+
+.attendance-analysis-page .btn-save,
+.attendance-analysis-page .btn-reset {
+  height: 34px !important;
+  min-height: 34px !important;
+  max-height: 34px !important;
+  line-height: 34px !important;
+  padding: 0 16px !important;
+  font-size: 13px !important;
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.attendance-analysis-page .tbl-search {
+  height: 34px !important;
+  min-height: 34px !important;
+  box-sizing: border-box !important;
+}
+
+.attendance-analysis-page .tbl-search input {
+  height: 32px !important;
+  line-height: 32px !important;
+  font-size: 13px !important;
+}
+
+.attendance-analysis-page .searchable-select .ss-display {
+  min-height: 34px !important;
+  height: 34px !important;
+  font-size: 13px !important;
+  box-sizing: border-box !important;
+}
+
+/* ── Freeze Table 1st Row (Headings) ───────────────────────── */
+.attendance-analysis-page .data-table-container {
+  max-height: calc(100vh - 270px);
+  overflow-y: auto;
+  overflow-x: auto;
+  position: relative;
+}
+
+.attendance-analysis-page .data-table {
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+}
+
+.attendance-analysis-page .data-table thead tr:first-child th {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 10 !important;
+  background: var(--gray-header, #f8fafc) !important;
+  box-shadow: inset 0 -1px 0 #cbd5e1;
+}
+
+/* ── Table Sub-headers (P / A columns) ─────────────────────── */
+.attendance-analysis-page .data-table thead tr.ana-sub-header th {
+  position: sticky !important;
+  top: 29px !important;
+  z-index: 9 !important;
+  background: #f1f5f9 !important;
+  color: #64748b;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 6px;
+  text-align: center;
+  border-top: 1px solid #cbd5e1;
+  box-shadow: inset 0 -1px 0 #cbd5e1;
+}
+
+/* ── Rate Status Badges ────────────────────────────────────── */
+.ana-rate-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  min-width: 50px;
+}
+
+.ana-rate-tag.good {
+  background: #dcfce7;
+  color: #15803d;
+  border: 1px solid #86efac;
+}
+
+.ana-rate-tag.warn {
+  background: #fef9c3;
+  color: #a16207;
+  border: 1px solid #fde047;
+}
+
+.ana-rate-tag.poor {
+  background: #fee2e2;
+  color: #dc2626;
+  border: 1px solid #fca5a5;
+}
+
+/* ── Low Attendance Row Highlighting ───────────────────────── */
+.ana-row-critical td {
+  background-color: #fef2f2 !important;
+}
+
+.ana-row-warning td {
+  background-color: #fffbeb !important;
+}
+
+/* ── Top Absentees Bar ─────────────────────────────────────── */
+.ana-rank-bar-bg {
+  height: 9px;
+  background: #f1f5f9;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+}
+
+.ana-rank-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+/* ── Month Comparison & Charts ─────────────────────────────── */
+.ana-chart-wrapper {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  padding: 16px;
+  margin-top: 14px;
+  box-sizing: border-box;
+}
+
+.ana-dow-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 16px;
+  margin-top: 14px;
+  align-items: stretch;
+}
+
+@media (max-width: 900px) {
+  .ana-dow-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ana-dow-panel {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  padding: 16px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}

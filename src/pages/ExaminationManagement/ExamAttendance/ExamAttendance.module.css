@@ -1,0 +1,187 @@
+/* ===== Exam Attendance – Shared Styles ===== */
+
+/* Page wrapper */
+.exam-attendance-page {
+  padding: 0 4px;
+}
+
+.exam-attendance-page .page-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #e8f4f8;
+  margin-bottom: 16px;
+  letter-spacing: 0.3px;
+}
+
+/* Tab content area */
+.tab-content {
+  margin-top: 8px;
+}
+
+/* ---- Shared Controls Bar ---- */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* Select dropdown */
+.exam-select,
+.date-input {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 0.88rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  min-width: 170px;
+}
+
+.exam-select:focus,
+.date-input:focus {
+  border-color: #0583ad;
+  box-shadow: 0 0 0 2px rgba(5, 131, 173, 0.25);
+}
+
+.exam-select option {
+  background: #1a2332;
+  color: #fff;
+}
+
+/* Primary button */
+.primary-btn {
+  padding: 8px 20px;
+  border-radius: 8px;
+  border: none;
+  background: linear-gradient(135deg, #0583ad, #06a5d9);
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.2s, opacity 0.2s;
+  white-space: nowrap;
+}
+
+.primary-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(5, 131, 173, 0.35);
+}
+
+.primary-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.primary-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.save-btn {
+  margin-top: 14px;
+}
+
+/* Import label (file upload trigger) */
+.import-label {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 18px;
+  border-radius: 8px;
+  border: 1px dashed rgba(5, 131, 173, 0.5);
+  background: rgba(5, 131, 173, 0.08);
+  color: #0ad0ff;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.import-label:hover {
+  background: rgba(5, 131, 173, 0.16);
+  border-color: #0583ad;
+}
+
+/* ---- Inline Inputs inside DataTable ---- */
+.status-select {
+  padding: 5px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-size: 0.85rem;
+  outline: none;
+  width: 100%;
+  max-width: 130px;
+}
+
+.status-select option {
+  background: #1a2332;
+  color: #fff;
+}
+
+.status-select:focus {
+  border-color: #0583ad;
+}
+
+.remarks-input {
+  padding: 5px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-size: 0.85rem;
+  outline: none;
+  width: 100%;
+}
+
+.remarks-input:focus {
+  border-color: #0583ad;
+}
+
+.numeric-input {
+  padding: 5px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-size: 0.85rem;
+  outline: none;
+  width: 80px;
+  text-align: center;
+}
+
+.numeric-input:focus {
+  border-color: #0583ad;
+}
+
+/* ---- Tab-specific sections ---- */
+.exam-attendance-tab h2,
+.bulk-exam-attendance-tab h2,
+.report-exam-attendance-tab h2 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #d0eaf2;
+  margin-bottom: 14px;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .exam-select,
+  .date-input {
+    min-width: 100%;
+  }
+}

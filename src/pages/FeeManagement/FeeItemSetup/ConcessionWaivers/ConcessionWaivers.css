@@ -1,0 +1,346 @@
+.concession-waivers-page {
+  min-height: 0;
+  background: var(--white);
+}
+
+.concession-waivers-page .tab-nav {
+  margin-bottom: 0;
+}
+
+.concession-waivers-page .concession-tab-panel {
+  min-height: 0;
+}
+
+.concession-waivers-page .form-section {
+  padding: 5px 20px 0;
+}
+
+.concession-waivers-page .form-section > form,
+.concession-waivers-page .form-section > .data-table-wrap,
+.concession-waivers-page .form-section > .tbl-controls {
+  max-width: 100%;
+}
+
+.concession-waivers-page .approval-queue-table .data-table {
+  min-width: 1150px;
+}
+
+.concession-waivers-page .adjustment-report-table .data-table {
+  min-width: 1050px;
+}
+
+.concession-waivers-page .adjustment-items-table-wrap {
+  margin: 8px 0 20px;
+  border: 1px solid #dbe3ef;
+  background: #fff;
+}
+
+.concession-waivers-page .adjustment-table-muted {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.concession-waivers-page .adjustment-items-table-container {
+  overflow-x: auto;
+}
+
+.concession-waivers-page .adjustment-items-table {
+  min-width: 920px;
+}
+
+.concession-waivers-page .adjustment-items-table td {
+  padding: 10px 12px;
+  vertical-align: middle;
+}
+
+.concession-waivers-page .adjustment-items-table input,
+.concession-waivers-page .adjustment-items-table select {
+  width: 100%;
+  min-width: 120px;
+  box-sizing: border-box;
+}
+
+.concession-waivers-page .adjustment-period-fields {
+  display: grid;
+  grid-template-columns: minmax(145px, 1.3fr) repeat(2, minmax(105px, 1fr));
+  gap: 6px;
+  min-width: 390px;
+}
+
+.concession-waivers-page .adjustment-remove-button {
+  border: 1px solid #fecaca;
+  background: #fff;
+  color: #b91c1c;
+  padding: 7px 9px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.concession-waivers-page .adjustment-remove-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.concession-waivers-page .adjustment-top-panel {
+  display: grid;
+  grid-template-columns: minmax(520px, 1fr) minmax(470px, 1.05fr);
+  gap: 24px;
+  align-items: stretch;
+  margin-bottom: 20px;
+}
+
+.concession-waivers-page .adjustment-form-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 14px;
+  align-content: start;
+}
+
+.concession-waivers-page .adjustment-form-fields .form-group label,
+.concession-waivers-page .adjustment-remarks-row label {
+  color: #526273;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.concession-waivers-page .adjustment-form-fields label span,
+.concession-waivers-page .adjustment-form-fields label small {
+  color: #dc2626;
+}
+
+.concession-waivers-page .adjustment-description {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 8px;
+  min-height: 30px;
+  color: #526273;
+  font-size: 13px;
+}
+
+.concession-waivers-page .adjustment-description span {
+  color: #64748b;
+}
+
+.concession-waivers-page .adjustment-target-bill {
+  grid-column: 1 / -1;
+  max-width: 50%;
+}
+
+/* ============================================================
+   STUDENT SUMMARY CARD (Premium Redesign)
+   ============================================================ */
+.concession-waivers-page .student-summary-card {
+  display: flex;
+  gap: 20px;
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid var(--gray-border);
+  border-left: 4px solid var(--primary);
+  border-radius: 8px;
+  box-shadow: var(--card-shadow);
+  align-items: flex-start;
+}
+
+.concession-waivers-page .student-summary-card:hover {
+  box-shadow: 0 12px 25px -5px rgba(30, 41, 59, 0.08), 0 10px 10px -6px rgba(30, 41, 59, 0.06);
+}
+
+.concession-waivers-page .student-avatar {
+  width: 110px;
+  height: 110px;
+  flex: 0 0 110px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #e0f2fe;
+  box-shadow: 0 4px 12px rgba(5, 131, 173, 0.15);
+}
+
+.concession-waivers-page .student-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.concession-waivers-page .student-summary-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px 24px;
+}
+
+.concession-waivers-page .student-summary-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.concession-waivers-page .student-summary-grid b {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #64748b;
+}
+
+.concession-waivers-page .student-summary-grid span {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-dark);
+  word-break: break-word;
+  line-height: 1.4;
+}
+
+/* Make Name span full width */
+.concession-waivers-page .student-summary-grid > div:nth-child(1) {
+  grid-column: 1 / -1;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f1f5f9;
+  margin-bottom: 4px;
+}
+
+/* Name should be larger */
+.concession-waivers-page .student-summary-grid > div:nth-child(1) b {
+  font-size: 12px;
+  color: #475569;
+}
+
+.concession-waivers-page .student-summary-grid > div:nth-child(1) span {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+
+/* Make Address span 2 columns for better readability */
+.concession-waivers-page .student-summary-grid > div:nth-child(7) {
+  grid-column: span 2;
+}
+
+@media (max-width: 1024px) {
+  .concession-waivers-page .student-summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .concession-waivers-page .student-summary-grid > div:nth-child(7) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .concession-waivers-page .student-summary-card {
+    flex-direction: column;
+  }
+  
+.concession-waivers-page .student-avatar {
+    width: 90px;
+    height: 90px;
+    flex: 0 0 90px;
+}
+
+ .concession-waivers-page .student-summary-grid {
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+}
+
+.concession-waivers-page .adjustment-items-subhead th {
+  font-size: 12px;
+}
+
+.concession-waivers-page .adjustment-period-header,
+.concession-waivers-page .adjustment-period-cell {
+  width: 150px;
+  min-width: 150px;
+}
+
+.concession-waivers-page .adjustment-period-cell .searchable-select {
+  min-width: 0;
+}
+
+.concession-waivers-page .adjustment-actual-fee,
+.concession-waivers-page .adjustment-net-payable {
+  display: block;
+  min-width: 80px;
+  text-align: center;
+  color: #1f2937;
+  font-variant-numeric: tabular-nums;
+}
+
+.concession-waivers-page .adjustment-net-payable {
+  font-weight: 700;
+}
+
+.concession-waivers-page .adjustment-icon-button:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.concession-waivers-page .adjustment-icon-button.add {
+  color: var(--primary);
+}
+
+.concession-waivers-page .adjustment-icon-button.remove {
+  color: var(--red);
+}
+
+.concession-waivers-page .adjustment-calculation-field {
+  width: 100%;
+  min-width: 86px;
+  height: 32px;
+  padding: 5px 8px;
+  border: 1px solid var(--gray-border);
+  border-radius: 2px;
+  background: var(--white);
+  color: var(--text-dark);
+  text-align: center;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.concession-waivers-page .adjustment-calculation-field:focus {
+  border-color: var(--primary);
+  outline: 0;
+}
+
+.concession-waivers-page .adjustment-serial-cell {
+  text-align: center;
+  color: #526273;
+  font-weight: 600;
+}
+
+.concession-waivers-page .adjustment-row-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.concession-waivers-page .adjustment-remarks-row {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 12px;
+  align-items: center;
+  margin-top: 14px;
+}
+
+.concession-waivers-page .adjustment-remarks-row label {
+  margin: 0;
+  color: #526273;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+@media (max-width: 800px) {
+  .concession-waivers-page .form-section {
+    padding: 14px 12px 0;
+  }
+
+  .concession-waivers-page .adjustment-top-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .concession-waivers-page .student-summary-card {
+    min-height: 180px;
+  }
+
+  .concession-waivers-page .adjustment-target-bill {
+    max-width: none;
+  }
+}

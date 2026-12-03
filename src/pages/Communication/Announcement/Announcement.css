@@ -1,0 +1,405 @@
+/* src/pages/Communication/Announcement/Announcement.css */
+
+/* ── Category Tab Bar ─────────────────────────────────────────────────── */
+.ann-tabs {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.ann-tab {
+  padding: 5px 14px;
+  border-radius: 20px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.ann-tab:hover {
+  background: #e2e8f0;
+  border-color: #94a3b8;
+}
+
+.ann-tab.active {
+  background: #0f172a;
+  color: #fff;
+  border-color: #0f172a;
+}
+
+/* ── Category Badge ───────────────────────────────────────────────────── */
+.ann-badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+.ann-badge.Academic      { background: #dbeafe; color: #1d4ed8; }
+.ann-badge.Examination   { background: #fef3c7; color: #b45309; }
+.ann-badge.Holiday       { background: #dcfce7; color: #15803d; }
+.ann-badge.Event         { background: #e0e7ff; color: #4338ca; }
+.ann-badge.Placement     { background: #fce7f3; color: #be185d; }
+.ann-badge.Scholarship   { background: #f0fdf4; color: #166534; }
+.ann-badge.Emergency     { background: #fee2e2; color: #dc2626; }
+.ann-badge.General       { background: #f1f5f9; color: #475569; }
+
+/* ── Pin icon button ──────────────────────────────────────────────────── */
+.ann-pin-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #94a3b8;
+  padding: 2px;
+  transition: color 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ann-pin-btn.pinned  { color: #2563eb; }
+.ann-pin-btn:hover   { color: #2563eb; }
+
+/* ── In-Page Form Container ────────────────────────────────────────────── */
+.ann-inpage-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.ann-inpage-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.ann-form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.ann-form-grid .span-1 { grid-column: span 1; }
+.ann-form-grid .span-2 { grid-column: span 2; }
+.ann-form-grid .span-3 { grid-column: span 3; }
+
+.ann-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+}
+
+.ann-field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.ann-field input[type="text"],
+.ann-field input[type="date"],
+.ann-field select {
+  padding: 8px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 13.5px;
+  color: #1e293b;
+  outline: none;
+  background: #ffffff;
+  transition: border-color 0.15s;
+}
+
+.ann-field input:focus,
+.ann-field select:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.1);
+}
+
+.ann-field-hint {
+  font-size: 11.5px;
+  color: #94a3b8;
+}
+
+.ann-checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #334155;
+  cursor: pointer;
+  margin-top: 4px;
+}
+
+.ann-checkbox-row input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: #2563eb;
+  cursor: pointer;
+}
+
+/* ── Photo & Attachment Upload Box ─────────────────────────────────────── */
+.ann-upload-box {
+  border: 2px dashed #cbd5e1;
+  border-radius: 8px;
+  padding: 20px 16px;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  position: relative;
+  min-height: 220px;
+  flex: 1;
+}
+
+.ann-upload-box:hover {
+  border-color: #2563eb;
+  background: #f0f6ff;
+}
+
+.ann-upload-icon {
+  color: #64748b;
+}
+
+.ann-upload-text {
+  font-size: 13px;
+  color: #475569;
+  font-weight: 500;
+  text-align: center;
+}
+
+.ann-upload-text strong {
+  color: #2563eb;
+}
+
+.ann-preview-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  margin-top: 6px;
+}
+
+.ann-preview-thumb {
+  width: 50px;
+  height: 50px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid #cbd5e1;
+}
+
+.ann-preview-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ann-preview-filename {
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f172a;
+  word-break: break-all;
+}
+
+.ann-preview-url {
+  font-size: 11.5px;
+  color: #64748b;
+}
+
+.ann-preview-remove {
+  background: #fee2e2;
+  color: #dc2626;
+  border: none;
+  padding: 6px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+
+.ann-preview-remove:hover {
+  background: #fca5a5;
+}
+
+/* ── Form Button Row ──────────────────────────────────────────────────── */
+.ann-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #e2e8f0;
+}
+
+/* ── Modal overlay (for View & Delete) ────────────────────────────────── */
+.ann-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  z-index: 1000;
+  padding: 40px 16px;
+  overflow-y: auto;
+}
+
+.ann-modal {
+  background: #fff;
+  border-radius: 10px;
+  width: 100%;
+  max-width: 640px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 80px);
+}
+
+.ann-modal-lg {
+  max-width: 800px;
+}
+
+.ann-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 22px 16px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.ann-modal-header h2 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+}
+
+.ann-modal-close {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #64748b;
+  padding: 4px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+.ann-modal-close:hover { background: #f1f5f9; color: #0f172a; }
+
+.ann-modal-body {
+  padding: 22px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.ann-modal-footer {
+  padding: 14px 22px;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  background: #f8fafc;
+  border-radius: 0 0 10px 10px;
+}
+
+/* ── View detail sections ─────────────────────────────────────────────── */
+.ann-view-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 20px;
+  margin-bottom: 18px;
+}
+
+.ann-view-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ann-view-meta-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.ann-view-meta-value {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.ann-view-content {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 16px;
+  font-size: 14px;
+  color: #334155;
+  line-height: 1.65;
+}
+
+/* ── Buttons ──────────────────────────────────────────────────────────── */
+.ann-btn-cancel {
+  padding: 9px 18px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #fff;
+  color: #334155;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.ann-btn-cancel:hover { background: #f1f5f9; }
+
+.ann-btn-save {
+  padding: 9px 20px;
+  border: none;
+  border-radius: 6px;
+  background: var(--primary, #2563eb);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s;
+  display: inline-flex;
+  align-items: center;
+}
+.ann-btn-save:hover   { opacity: 0.9; }
+.ann-btn-save:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.ann-error {
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: #dc2626;
+  margin-bottom: 14px;
+}

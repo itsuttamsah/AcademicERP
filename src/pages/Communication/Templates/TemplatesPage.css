@@ -1,0 +1,451 @@
+/* ═══════════════════════════════════════════════════════════════
+   COMMUNICATION TEMPLATES PAGE – TemplatesPage.css
+   ═══════════════════════════════════════════════════════════════ */
+
+.tpl-root {
+  padding: 18px 20px;
+  animation: tpl-fade-in 0.2s ease;
+}
+
+@keyframes tpl-fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── TOOLBAR (list view top bar) ──────────────────────────── */
+.tpl-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.tpl-tabs {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.tpl-tab {
+  background: none;
+  border: none;
+  padding: 6px 16px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #0583ad;
+  cursor: pointer;
+  border-radius: 20px;
+  transition: background 0.15s, color 0.15s;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+
+.tpl-tab:hover {
+  background: rgba(5, 131, 173, 0.08);
+}
+
+.tpl-tab.active {
+  background: #0583ad;
+  color: #fff;
+  font-weight: 600;
+}
+
+.tpl-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tpl-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.tpl-search-icon {
+  position: absolute;
+  left: 10px;
+  color: #94a3b8;
+  pointer-events: none;
+}
+
+.tpl-search {
+  height: 34px;
+  width: 200px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  padding: 0 12px 0 30px;
+  font-size: 13px;
+  color: #334155;
+  outline: none;
+  background: #fff;
+  transition: border-color 0.2s;
+}
+
+.tpl-search:focus {
+  border-color: #0583ad;
+  box-shadow: 0 0 0 2px rgba(5, 131, 173, 0.1);
+}
+
+.tpl-add-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px;
+  background: #0583ad;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+
+.tpl-add-btn:hover {
+  background: #046f93;
+}
+
+.tpl-presets-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 13px;
+  background: #f0fdfa;
+  color: #0f766e;
+  border: 1px solid #99f6e4;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.tpl-presets-btn:hover:not(:disabled) {
+  background: #ccfbf1;
+  border-color: #5eead4;
+  color: #115e59;
+}
+
+.tpl-presets-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ─── BANNERS ────────────────────────────────────────────────── */
+.tpl-banner {
+  padding: 8px 14px;
+  border-radius: 4px;
+  font-size: 12.5px;
+  margin-bottom: 12px;
+}
+
+.tpl-success-banner {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #15803d;
+}
+
+.tpl-error-banner {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+}
+
+/* ─── CARD LIST ──────────────────────────────────────────────── */
+.tpl-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.tpl-empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: #94a3b8;
+  font-size: 13px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 6px;
+  background: #fafafa;
+}
+
+.tpl-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  transition: box-shadow 0.15s;
+}
+
+.tpl-card:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+}
+
+.tpl-card-main {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+
+.tpl-card-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tpl-type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.tpl-type-badge.email        { background: #e0f2fe; color: #0369a1; }
+.tpl-type-badge.sms          { background: #fef3c7; color: #b45309; }
+.tpl-type-badge.notification { background: #ede9fe; color: #6d28d9; }
+
+.tpl-card-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.tpl-card-subject {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.tpl-card-body-preview {
+  font-size: 12px;
+  color: #64748b;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tpl-card-meta {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-top: 1px;
+}
+
+.tpl-card-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+  align-items: flex-start;
+  padding-top: 2px;
+}
+
+.tpl-icon-btn {
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  padding: 5px;
+  background: #fff;
+  color: #475569;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tpl-icon-btn:hover {
+  border-color: #0583ad;
+  color: #0583ad;
+}
+
+.tpl-icon-btn.danger { border-color: #e2e8f0; color: #64748b; }
+.tpl-icon-btn.danger:hover { border-color: #dc2626; color: #dc2626; }
+
+/* ─── ADD / EDIT FORM ───────────────────────────────────────── */
+.tpl-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Row 1: Name | Type | Subject */
+.tpl-form-row {
+  display: grid;
+  gap: 16px;
+}
+
+.tpl-row-fields {
+  grid-template-columns: 2fr 1.5fr 3fr;
+}
+
+/* Body row */
+.tpl-row-body {
+  grid-template-columns: 1fr;
+}
+
+/* Placeholder row */
+.tpl-row-placeholders {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+}
+
+.tpl-placeholder-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #334155;
+  margin-right: 2px;
+}
+
+.tpl-placeholder-chip {
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  color: #0284c7;
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.tpl-placeholder-chip:hover {
+  background: #bae6fd;
+}
+
+/* Fields */
+.tpl-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tpl-field label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #334155;
+}
+
+.tpl-field input,
+.tpl-field textarea,
+.tpl-field select {
+  padding: 6px 8px;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  font-size: 13px;
+  color: #212529;
+  outline: none;
+  background: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  font-family: inherit;
+}
+
+.tpl-field input:focus,
+.tpl-field textarea:focus,
+.tpl-field select:focus {
+  border-color: #0583ad;
+  box-shadow: 0 0 0 2px rgba(5, 131, 173, 0.12);
+}
+
+.tpl-field textarea {
+  resize: vertical;
+  min-height: 160px;
+}
+
+.tpl-field select {
+  appearance: auto;
+}
+
+.tpl-req {
+  color: #dc2626;
+}
+
+.tpl-char-count {
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.tpl-char-count.warn {
+  color: #dc2626;
+}
+
+/* Footer buttons – centred like the screenshot */
+.tpl-form-footer {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.tpl-btn {
+  border: none;
+  border-radius: 4px;
+  padding: 7px 20px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, opacity 0.15s;
+}
+
+.tpl-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Back To List – green fill */
+.tpl-btn-back {
+  background: #229954;
+  color: #fff;
+}
+
+.tpl-btn-back:hover:not(:disabled) {
+  background: #1a7a42;
+}
+
+/* Reset – outlined */
+.tpl-btn-reset {
+  background: #fff;
+  color: #334155;
+  border: 1px solid #ced4da;
+}
+
+.tpl-btn-reset:hover:not(:disabled) {
+  background: #f1f5f9;
+}
+
+/* Save – teal fill */
+.tpl-btn-save {
+  background: #0583ad;
+  color: #fff;
+}
+
+.tpl-btn-save:hover:not(:disabled) {
+  background: #046f93;
+}
+
+/* ─── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .tpl-row-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .tpl-search { width: 150px; }
+}

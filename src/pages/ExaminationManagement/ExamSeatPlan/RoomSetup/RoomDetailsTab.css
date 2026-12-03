@@ -1,0 +1,196 @@
+/* ─── Room Details Tab ──────────────────────────────────────── */
+
+.room-details-container {
+  padding: 24px;
+  min-height: 400px;
+  animation: rdFadeIn 0.35s ease;
+}
+
+@keyframes rdFadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Header ─────────────────────────────────────────────────── */
+.room-details-title {
+  margin: 0 0 20px;
+  font-family: 'Outfit', 'Inter', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, hsl(210,60%,45%), hsl(220,55%,55%));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 0.3px;
+}
+
+/* ── Table wrapper ──────────────────────────────────────────── */
+.room-details-table-wrapper {
+  overflow-x: auto;
+  border-radius: 14px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+}
+
+/* ── Table ──────────────────────────────────────────────────── */
+.room-details-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: rgba(255,255,255,0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+/* ── Header row ─────────────────────────────────────────────── */
+.room-details-table thead tr th {
+  background: linear-gradient(135deg, hsl(210,60%,45%), hsl(220,55%,55%));
+  color: #fff;
+  font-family: 'Outfit', 'Inter', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  padding: 13px 16px;
+  text-align: center;
+  white-space: nowrap;
+  border-right: 1px solid rgba(255,255,255,0.18);
+}
+.room-details-table thead tr th:first-child {
+  text-align: left;
+  border-radius: 14px 0 0 0;
+}
+.room-details-table thead tr th:last-child {
+  border-right: none;
+  border-radius: 0 14px 0 0;
+}
+
+/* ── Body rows ──────────────────────────────────────────────── */
+.room-details-table tbody tr {
+  transition: background 0.18s;
+}
+.room-details-table tbody tr:hover {
+  background: rgba(99,102,241,0.06);
+}
+.room-details-table tbody tr:last-child td:first-child {
+  border-radius: 0 0 0 14px;
+}
+.room-details-table tbody tr:last-child td:last-child {
+  border-radius: 0 0 14px 0;
+}
+
+/* ── Cells ──────────────────────────────────────────────────── */
+.room-details-table td {
+  padding: 10px 12px;
+  text-align: center;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  border-right: 1px solid rgba(0,0,0,0.04);
+  font-family: 'Outfit', 'Inter', sans-serif;
+  font-size: 0.9rem;
+}
+.room-details-table td:last-child {
+  border-right: none;
+}
+.room-details-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ── Room name column ───────────────────────────────────────── */
+.room-name-cell {
+  text-align: left !important;
+  font-weight: 600;
+  color: hsl(220,40%,30%);
+  white-space: nowrap;
+  padding-left: 16px !important;
+}
+
+/* ── Capacity input ─────────────────────────────────────────── */
+.capacity-input {
+  width: 68px;
+  padding: 6px 8px;
+  border: 1.5px solid rgba(99,102,241,0.25);
+  border-radius: 8px;
+  background: rgba(255,255,255,0.8);
+  font-family: 'Outfit', 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-align: center;
+  color: hsl(220,40%,22%);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+  -moz-appearance: textfield;
+}
+.capacity-input::-webkit-outer-spin-button,
+.capacity-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.capacity-input:focus {
+  border-color: hsl(210,60%,50%);
+  box-shadow: 0 0 0 3px hsla(210,60%,50%,0.15);
+  transform: translateY(-1px);
+}
+.capacity-input:invalid {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239,68,68,0.15);
+}
+
+/* ── Actions toolbar ────────────────────────────────────────── */
+.room-details-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.save-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 26px;
+  background: linear-gradient(135deg, hsl(210,60%,45%), hsl(220,55%,55%));
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-family: 'Outfit', 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 0.4px;
+  box-shadow: 0 4px 14px hsla(210,60%,45%,0.35);
+  transition: opacity 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+.save-button:hover:not(:disabled) {
+  opacity: 0.92;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px hsla(210,60%,45%,0.45);
+}
+.save-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ── Loading state ──────────────────────────────────────────── */
+.room-details-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  font-family: 'Outfit', 'Inter', sans-serif;
+  font-size: 1rem;
+  color: hsl(220,30%,55%);
+  letter-spacing: 0.4px;
+}
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .room-details-container {
+    padding: 14px;
+  }
+  .capacity-input {
+    width: 54px;
+    font-size: 0.82rem;
+  }
+}

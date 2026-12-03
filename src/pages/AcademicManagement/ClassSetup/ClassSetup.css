@@ -1,0 +1,27 @@
+/* CLASS SETUP TABS */
+.class-setup-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #ffffff;
+}
+
+.class-setup-tabs .tab-nav {
+  position: static;
+}
+
+/* CLASS SETUP TOOLBAR */
+.class-setup-controls-sticky {
+  position: sticky;
+  top: 40px;
+  z-index: 30;
+  background: #ffffff;
+}
+
+/* CLASS SETUP TABLE SCROLL AREA */
+.class-setup-controls-sticky + .data-table-wrap .data-table-container {
+  max-height: calc(
+    82vh - 40px - var(--classsetup-controls-height) - 16px
+  ) !important;
+  overflow-y: auto !important;
+}

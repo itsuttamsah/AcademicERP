@@ -1,0 +1,371 @@
+.student-statement-page {
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  /* Fill exactly the visible viewport below the fixed header */
+  height: calc(100vh - 87px);
+  overflow: hidden;
+}
+
+/* 100% FREEZED ALL HEADER WRAPPER (TABS + FILTERS + SUMMARY + PROFILE) */
+.all-header-sticky-wrapper {
+  flex-shrink: 0;
+  background: #fff;
+  z-index: 100;
+  position: relative;
+}
+
+.all-header-sticky-wrapper .tab-nav {
+  position: relative !important;
+  top: 0 !important;
+  z-index: 10;
+  border-bottom: 1px solid #e2e8f0;
+  margin-bottom: 0;
+}
+
+.freezed-header-block {
+  background: #fff;
+}
+
+/* MIDDLE SECTION */
+.statement-middle-section {
+  display: flex;
+  gap: 15px;
+  padding: 10px 16px;
+  align-items: stretch;
+}
+
+.left-controls-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+/* FILTER BAR */
+.statement-filter-bar {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.filter-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.filter-item.flex-1 {
+  flex: 1;
+  min-width: 140px;
+}
+
+.filter-item.flex-2 {
+  flex: 2;
+  min-width: 220px;
+}
+
+.filter-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #475569;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.filter-label .req {
+  color: #ef4444;
+  margin-left: 2px;
+}
+
+.filter-checkbox-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 6px;
+  padding: 0 4px;
+}
+
+.checkbox-label {
+  font-size: 12px;
+  color: #475569;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  user-select: none;
+}
+
+/* SUMMARY BOX ROW */
+.summary-box-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.unified-summary-box {
+  display: flex;
+  flex: 1;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.summary-col {
+  flex: 1;
+  padding: 6px 10px;
+  border-right: 1px solid #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.summary-col.last-col {
+  border-right: none;
+}
+
+.summary-col.upto-month-col {
+  background: #e0f2fe;
+  flex: 0 0 110px;
+}
+
+.summary-col-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: #334155;
+  white-space: nowrap;
+}
+
+.summary-col-val {
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.summary-col-val.month-val {
+  color: #0284c7;
+}
+
+.summary-col-val.blue-val {
+  color: #0088cc;
+}
+
+.summary-col-val.green-val {
+  color: #00aa55;
+}
+
+.summary-col-val.red-val {
+  color: #cc0000;
+}
+
+/* PRINT BUTTON */
+.print-btn-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 4px;
+}
+
+.print-text {
+  color: #f97316;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.orange-print-circle-btn {
+  background: #f97316;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(249, 115, 22, 0.3);
+  transition: transform 0.15s ease;
+}
+
+.orange-print-circle-btn:hover {
+  transform: scale(1.05);
+}
+
+/* RIGHT PROFILE COLUMN */
+.right-profile-column {
+  width: 320px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-card-header {
+  background: #e0f2fe;
+  color: #0284c7;
+  padding: 5px 10px;
+  font-weight: 700;
+  font-size: 13px;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+.profile-card-body {
+  padding: 6px 10px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex: 1;
+}
+
+.profile-avatar-wrap {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid #f97316;
+  flex-shrink: 0;
+  background: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-avatar-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.profile-details-grid {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11px;
+}
+
+.profile-detail-row {
+  display: flex;
+  gap: 4px;
+}
+
+.profile-detail-inline-grid {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.detail-lbl {
+  color: #64748b;
+}
+
+.detail-val {
+  color: #1e293b;
+  font-weight: 600;
+}
+
+.detail-val.bold {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* SCROLLABLE TABLE AREA — fills remaining vertical space, scrolls Y */
+.statement-page-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 16px 20px 20px 20px;
+}
+
+/* Scrollable container for table with sticky thead/tfoot */
+.ledger-scroll-wrap {
+  flex: 1;
+  min-height: 0;
+  overflow-x: auto;
+  overflow-y: auto;
+  /* max-height keeps it within the content area */
+  max-height: 100%;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 4px;
+  background: #fff;
+}
+
+/* TABLE STYLING — using global .data-table pattern */
+.exact-ledger-table {
+  width: 100%;
+  min-width: 900px;
+  border-collapse: collapse;
+  font-size: 12px;
+  background: #fff;
+}
+
+/* Sticky THEAD */
+.exact-ledger-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--gray-header, #f8fafc);
+  color: #475569;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 10px 12px;
+  border-right: 1px solid #cbd5e1;
+  border-bottom: 2px solid #cbd5e1;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.exact-ledger-table thead th:last-child {
+  border-right: none;
+}
+
+/* Body rows */
+.exact-ledger-table tbody td {
+  padding: 9px 12px;
+  border-right: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+  color: var(--text-dark, #1e293b);
+  vertical-align: middle;
+  background: #fff;
+  transition: background 0.12s;
+}
+
+.exact-ledger-table tbody td:last-child {
+  border-right: none;
+}
+
+.exact-ledger-table tbody tr:hover td {
+  background: #f1f5f9;
+}
+
+/* Sticky TFOOT */
+.exact-ledger-table tfoot th {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  background: var(--gray-header, #f8fafc);
+  color: var(--primary, #0583ad);
+  font-weight: 700;
+  font-size: 13px;
+  padding: 10px 12px;
+  border-right: 1px solid #cbd5e1;
+  border-top: 2px solid #cbd5e1;
+  white-space: nowrap;
+}
+
+.exact-ledger-table tfoot th:last-child {
+  border-right: none;
+}
