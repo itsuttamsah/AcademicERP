@@ -1,0 +1,23 @@
+CREATE TABLE IF NOT EXISTS comm_mailbox (
+  id                    INT           AUTO_INCREMENT PRIMARY KEY,
+  parent_mail_id        INT           DEFAULT NULL,
+  sender_id             INT           DEFAULT NULL,
+  sender_name           VARCHAR(150)  NOT NULL DEFAULT 'Admin',
+  sender_role           VARCHAR(50)   NOT NULL DEFAULT 'Admin',
+  recipient_type        VARCHAR(50)   NOT NULL DEFAULT 'Individual Student',
+  recipient_id          VARCHAR(100)  NOT NULL DEFAULT '',
+  recipient_name        VARCHAR(150)  NOT NULL DEFAULT '',
+  subject               VARCHAR(255)  NOT NULL DEFAULT '(No Subject)',
+  body                  TEXT          NOT NULL,
+  attachment_url        VARCHAR(500)  DEFAULT NULL,
+  is_read               TINYINT(1)    NOT NULL DEFAULT 0,
+  is_starred            TINYINT(1)    NOT NULL DEFAULT 0,
+  is_draft              TINYINT(1)    NOT NULL DEFAULT 0,
+  deleted_by_sender     TINYINT(1)    NOT NULL DEFAULT 0,
+  deleted_by_recipient  TINYINT(1)    NOT NULL DEFAULT 0,
+  created_at            TIMESTAMP     DEFAULT CURRENT_TIMESTAMP,
+  updated_at            TIMESTAMP     DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_mailbox_parent (parent_mail_id),
+  INDEX idx_mailbox_sender (sender_name, is_draft, deleted_by_sender),
+  INDEX idx_mailbox_recipient (recipient_name, is_draft, deleted_by_recipient)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
