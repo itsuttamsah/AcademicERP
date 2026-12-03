@@ -1,0 +1,311 @@
+/* src/components/table/AdvancedDataGrid.css */
+
+.adg-root {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: #ffffff;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+/* ── Top Controls ─────────────────────────────────────────────── */
+.adg-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 10px 0;
+  background: #ffffff;
+}
+
+.adg-toolbar-left,
+.adg-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.adg-search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.adg-search-box input {
+  height: 32px;
+  padding: 0 10px 0 32px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  font-size: 13px;
+  color: #1e293b;
+  outline: none;
+  width: 220px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.adg-search-box input:focus {
+  border-color: var(--primary, #0583ad);
+  box-shadow: 0 0 0 2px rgba(5, 131, 173, 0.15);
+}
+
+.adg-search-icon {
+  position: absolute;
+  left: 10px;
+  color: #94a3b8;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+}
+
+/* ── Table Container ──────────────────────────────────────────── */
+.adg-table-wrap {
+  position: relative;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.adg-table-container {
+  overflow: auto;
+  max-height: calc(100vh - 300px);
+  min-height: 280px;
+}
+
+.adg-table {
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  width: max-content;
+  min-width: 100%;
+}
+
+/* ── Header ───────────────────────────────────────────────────── */
+.adg-th {
+  position: relative;
+  padding: 0;
+  border-right: 1px solid #cbd5e1;
+  border-bottom: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  user-select: none;
+  box-sizing: border-box;
+}
+
+.adg-th-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  cursor: pointer;
+  min-height: 36px;
+  gap: 6px;
+}
+
+.adg-th-inner:hover {
+  background: #f1f5f9;
+}
+
+.adg-th-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Draggable Column Resize Handle */
+.adg-resize-handle {
+  position: absolute;
+  right: -3px;
+  top: 0;
+  bottom: 0;
+  width: 7px;
+  cursor: col-resize;
+  user-select: none;
+  z-index: 50;
+  touch-action: none;
+}
+
+.adg-resize-handle:hover,
+.adg-resize-handle.active {
+  background: var(--primary, #0583ad);
+}
+
+/* ── Filter Input Row ─────────────────────────────────────────── */
+.adg-filter-th {
+  padding: 4px 6px;
+  border-right: 1px solid #cbd5e1;
+  border-bottom: 2px solid #cbd5e1;
+  background: #f8fafc;
+  box-sizing: border-box;
+}
+
+.adg-col-filter-input {
+  width: 100%;
+  height: 24px;
+  padding: 0 6px;
+  font-size: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 2px;
+  outline: none;
+  background: #ffffff;
+  color: #1e293b;
+  box-sizing: border-box;
+}
+
+.adg-col-filter-input:focus {
+  border-color: var(--primary, #0583ad);
+}
+
+/* ── Cells & Rows ─────────────────────────────────────────────── */
+.adg-td {
+  border-right: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 8px 12px;
+  font-size: 13.5px;
+  color: #1e293b;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  box-sizing: border-box;
+  transition: background-color 0.1s;
+}
+
+/* Row Densities */
+.adg-density-compact .adg-td {
+  padding: 4px 10px;
+  font-size: 12.5px;
+}
+.adg-density-normal .adg-td {
+  padding: 8px 12px;
+  font-size: 13.5px;
+}
+.adg-density-relaxed .adg-td {
+  padding: 13px 16px;
+  font-size: 14px;
+}
+
+.adg-row-selected {
+  background-color: #e0f2fe !important;
+}
+
+.adg-row:hover:not(.adg-row-selected) {
+  background-color: #f8fafc;
+}
+
+/* ── Sticky Columns ───────────────────────────────────────────── */
+.adg-sticky-left {
+  position: sticky;
+  z-index: 25;
+}
+.adg-th.adg-sticky-left {
+  z-index: 45;
+}
+
+.adg-sticky-right {
+  position: sticky;
+  z-index: 25;
+}
+.adg-th.adg-sticky-right {
+  z-index: 45;
+}
+
+/* ── Context Popovers & Menus ─────────────────────────────────── */
+.adg-col-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  box-shadow: 0 10px 25px -5px rgba(0,0,0,0.15), 0 8px 10px -6px rgba(0,0,0,0.1);
+  min-width: 175px;
+  z-index: 999;
+  overflow: hidden;
+  padding: 4px 0;
+}
+
+.adg-col-menu-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border: none;
+  background: transparent;
+  color: #334155;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+}
+
+.adg-col-menu-item:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.adg-col-menu-item.active {
+  color: var(--primary, #0583ad);
+  font-weight: 600;
+}
+
+/* ── Footer & Pagination ──────────────────────────────────────── */
+.adg-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 10px 0;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.adg-pagination {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.adg-page-btn {
+  height: 30px;
+  min-width: 30px;
+  padding: 0 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  border-radius: 4px;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: all 0.1s;
+}
+
+.adg-page-btn:hover:not(:disabled) {
+  border-color: var(--primary, #0583ad);
+  color: var(--primary, #0583ad);
+}
+
+.adg-page-btn.active {
+  background: var(--primary, #0583ad);
+  border-color: var(--primary, #0583ad);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.adg-page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

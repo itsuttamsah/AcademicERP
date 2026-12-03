@@ -1,0 +1,242 @@
+/* src/components/RichTextEditor.css */
+
+.rte-container {
+  border: 1px solid var(--gray-border, #e2e8f0);
+  border-radius: 8px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  width: 100%;
+  font-family: 'IBM Plex Sans', sans-serif;
+}
+
+.rte-container:focus-within {
+  border-color: var(--primary, #0583ad);
+  box-shadow: 0 0 0 3px rgba(5, 131, 173, 0.12);
+}
+
+.rte-container.fullscreen {
+  position: fixed;
+  inset: 10px;
+  z-index: 99999;
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+}
+
+/* ── Toolbar ─────────────────────────────────────────────────────────── */
+.rte-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  background: #f8fafc;
+  border-bottom: 1px solid var(--gray-border, #e2e8f0);
+  user-select: none;
+}
+
+.rte-toolbar-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 28px;
+}
+
+.rte-divider {
+  width: 1px;
+  align-self: stretch;
+  margin: 2px 4px;
+  background: #dbe2eb;
+  flex-shrink: 0;
+}
+
+.rte-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  flex-shrink: 0;
+}
+
+.rte-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  min-width: 28px;
+  padding: 0 6px;
+  border: none;
+  background: transparent;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.rte-btn:hover {
+  background: rgba(5, 131, 173, 0.08);
+  color: var(--primary, #0583ad);
+}
+
+.rte-btn.active {
+  background: var(--primary, #0583ad);
+  color: #ffffff;
+}
+
+.rte-select {
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  background: #ffffff;
+  border-radius: 5px;
+  font-size: 12.5px;
+  color: #334155;
+  font-weight: 500;
+  outline: none;
+  cursor: pointer;
+  line-height: normal;
+}
+
+.rte-select:hover {
+  background: rgba(5, 131, 173, 0.06);
+}
+
+.rte-select:focus {
+  border-color: var(--primary, #0583ad);
+  background: #ffffff;
+}
+
+.rte-select.rte-format-select {
+  width: 96px;
+}
+
+.rte-select.rte-font-select {
+  width: 138px;
+}
+
+.rte-color-picker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  height: 28px;
+  min-width: 28px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.rte-color-picker:hover {
+  background: rgba(5, 131, 173, 0.08);
+}
+
+.rte-color-swatch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.rte-color-swatch-letter {
+  font-size: 12px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.rte-color-swatch-bar {
+  width: 14px;
+  height: 3px;
+  border-radius: 1px;
+  margin-top: 2px;
+}
+
+.rte-color-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.rte-toolbar-spacer {
+  flex: 1;
+}
+
+/* ── Content Area ────────────────────────────────────────────────────── */
+.rte-editor-body {
+  min-height: 180px;
+  max-height: 450px;
+  overflow-y: auto;
+  padding: 12px 14px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-dark, #1e293b);
+  outline: none;
+  background: #ffffff;
+}
+
+.rte-editor-body:empty::before {
+  content: attr(data-placeholder);
+  color: #94a3b8;
+  pointer-events: none;
+}
+
+.rte-container.fullscreen .rte-editor-body {
+  max-height: none;
+  flex: 1;
+}
+
+.rte-editor-body p {
+  margin-bottom: 8px;
+}
+
+.rte-editor-body table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 10px 0;
+}
+
+.rte-editor-body table,
+.rte-editor-body th,
+.rte-editor-body td {
+  border: 1px solid #cbd5e1;
+  padding: 8px 10px;
+}
+
+.rte-editor-body th {
+  background: #f8fafc;
+}
+
+.rte-code-area {
+  min-height: 180px;
+  width: 100%;
+  padding: 12px;
+  font-family: 'Courier New', monospace;
+  font-size: 12.5px;
+  background: #0f172a;
+  color: #38bdf8;
+  border: none;
+  outline: none;
+  resize: vertical;
+}
+
+/* ── Footer / Status ────────────────────────────────────────────────── */
+.rte-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 10px;
+  background: #f8fafc;
+  border-top: 1px solid var(--gray-border, #e2e8f0);
+  font-size: 11px;
+  color: #94a3b8;
+  font-weight: 500;
+}

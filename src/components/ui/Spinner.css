@@ -1,0 +1,85 @@
+/* Modern Circular Spinner Design System */
+
+@keyframes medhavan-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes medhavan-dash {
+  0% {
+    stroke-dasharray: 1, 150;
+    stroke-dashoffset: 0;
+  }
+  50% {
+    stroke-dasharray: 90, 150;
+    stroke-dashoffset: -35;
+  }
+  100% {
+    stroke-dasharray: 90, 150;
+    stroke-dashoffset: -124;
+  }
+}
+
+.medhavan-spinner-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.medhavan-spinner-wrap.direction-bottom {
+  flex-direction: column;
+  gap: 12px;
+}
+
+.medhavan-spinner-wrap.direction-right {
+  flex-direction: row;
+  gap: 10px;
+}
+
+.medhavan-spinner-wrap.is-inline {
+  display: inline-flex;
+}
+
+.medhavan-spinner-wrap.is-fullpage {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(3px);
+  z-index: 9999;
+}
+
+.medhavan-spinner-wrap.is-container {
+  width: 100%;
+  min-height: 200px;
+  padding: 40px 20px;
+}
+
+.medhavan-spinner-svg {
+  animation: medhavan-spin 1.4s linear infinite;
+  display: block;
+}
+
+.medhavan-spinner-track {
+  opacity: 0.25;
+}
+
+.medhavan-spinner-circle {
+  stroke-linecap: round;
+  animation: medhavan-dash 1.4s ease-in-out infinite;
+}
+
+.medhavan-spinner-text {
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: #64748b;
+  letter-spacing: 0.2px;
+  user-select: none;
+}

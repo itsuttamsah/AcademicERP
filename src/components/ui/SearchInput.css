@@ -1,0 +1,70 @@
+/* src/components/ui/SearchInput.css — Exact match for original Medhavan .tbl-search */
+
+.tbl-search {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  height: 32px;
+  background: #ffffff;
+  overflow: hidden;
+  box-sizing: border-box;
+  position: relative;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.tbl-search:focus-within {
+  border-color: var(--primary, #0583ad);
+  box-shadow: 0 0 0 2px rgba(5, 131, 173, 0.15);
+}
+
+.tbl-search input {
+  border: none;
+  outline: none;
+  padding: 0 10px;
+  font-size: 14px;
+  color: #1e293b;
+  height: 100%;
+  background: transparent;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.tbl-search input::placeholder {
+  color: #94a3b8;
+}
+
+.tbl-search-clear {
+  background: none;
+  border: none;
+  padding: 2px;
+  margin-right: 4px;
+  color: #94a3b8;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.tbl-search-clear:hover {
+  color: #334155;
+  background-color: #f1f5f9;
+}
+
+.tbl-search-icon {
+  width: 34px;
+  height: 100%;
+  background: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  border-left: 1px solid #cbd5e1;
+  flex-shrink: 0;
+}
+
+.tbl-search:focus-within .tbl-search-icon {
+  color: var(--primary, #0583ad);
+}

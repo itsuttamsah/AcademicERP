@@ -1,0 +1,99 @@
+/* src/components/ui/EntriesSelect.css — Matches original Medhavan segmented design */
+
+.show-entries-segmented {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #94a3af;
+  border-radius: 0;
+  height: 32px;
+  background: #ffffff;
+  position: relative;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+.show-entries-segmented .prefix {
+  background: #f1f5f9;
+  color: #64748b;
+  font-size: 13px;
+  padding: 0 12px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  border-right: 1px solid #94a3af;
+  user-select: none;
+  box-sizing: border-box;
+}
+
+.show-entries-segmented .dropdown-wrap {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  min-width: 100px;
+  cursor: pointer;
+  background: #ffffff;
+  box-sizing: border-box;
+}
+
+.show-entries-segmented .display {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  pointer-events: none;
+}
+
+.show-entries-segmented .val {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.show-entries-segmented .icon {
+  color: #94a3af;
+}
+
+.show-entries-segmented .suffix {
+  font-size: 13px;
+  color: #64748b;
+}
+
+/* Dropdown Menu */
+.show-entries-segmented .dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: -1px;
+  right: -1px;
+  z-index: 1000;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 0 0 2px 2px;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+  padding: 0;
+  overflow: hidden;
+}
+
+.show-entries-segmented .dropdown-item {
+  padding: 8px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  color: #1e293b;
+  background: transparent;
+  border: none;
+  width: 100%;
+  text-align: left;
+  display: block;
+  transition: background 0.1s;
+}
+
+.show-entries-segmented .dropdown-item:hover {
+  background: #f1f5f9;
+}
+
+.show-entries-segmented .dropdown-item.active {
+  background: #64748b;
+  color: #ffffff;
+  font-weight: 600;
+}

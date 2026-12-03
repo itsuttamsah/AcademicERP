@@ -1,0 +1,233 @@
+.profile-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 2000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.profile-overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.profile-slideout {
+  position: fixed;
+  top: 0;
+  right: -250px;
+  width: 250px;
+  height: 100vh;
+  background: white;
+  z-index: 2100;
+  box-shadow: -5px 0 25px rgba(0, 0, 0, 0.15);
+  transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-slideout.open {
+  right: 0;
+}
+
+.profile-close-btn {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: none;
+  cursor: pointer;
+  z-index: 10;
+  color: #333;
+}
+
+.profile-cover {
+  height: 120px;
+  background-size: cover;
+  background-position: center;
+  background-color: var(--primary);
+  background-image: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.2)), url('https://img.freepik.com/free-vector/school-building-concept-illustration_114360-8438.jpg');
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 0 10px 15px;
+}
+
+.profile-avatar-wrap-left {
+  width: 75px;
+  height: 75px;
+  background: white;
+  border-radius: 4px;
+  padding: 3px;
+  position: absolute;
+  bottom: -25px;
+  left: 20px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  z-index: 5;
+}
+
+.profile-avatar {
+  width: 100%;
+  height: 100%;
+  background: #f8fafc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #94a3b8;
+  overflow: hidden;
+  border: 1px solid #eee;
+}
+
+.profile-avatar-placeholder svg {
+  width: 40px;
+  height: 40px;
+}
+
+.profile-name-left {
+  position: absolute;
+  bottom: -28px;
+  left: 105px;
+  padding-top: 8px;
+  font-size: 20px;
+  font-weight: 500;
+  color: #007a9b;
+  letter-spacing: 0.2px;
+}
+
+.profile-menu-container {
+  margin-top: 35px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  /* Freeze top */
+}
+
+.profile-list-menu {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid #f1f1f1;
+  flex-shrink: 0;
+  /* Won't shrink or scroll */
+}
+
+.profile-list-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 25px;
+  width: 100%;
+  background: none;
+  border: none;
+  border-bottom: 1px solid #f1f1f1;
+  font-size: 15px;
+  color: #007a9b;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-weight: 400;
+}
+
+.profile-list-item:hover:not(.read-only) {
+  background: #f8fafb;
+}
+
+.profile-list-item.editable {
+  cursor: pointer;
+}
+
+.profile-inline-input {
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 14px;
+  color: #334155;
+  width: 100%;
+  outline: none;
+  font-family: inherit;
+}
+
+.profile-inline-input:focus {
+  border-color: #007a9b;
+  box-shadow: 0 0 0 2px rgba(0, 122, 155, 0.1);
+}
+
+.profile-list-item.read-only {
+  cursor: default;
+}
+
+.profile-list-item .icon-blue {
+  color: #007a9b;
+}
+
+.profile-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 25px;
+  width: 100%;
+  background: none;
+  border: none;
+  border-bottom: 1px solid #f1f1f1;
+  font-size: 15px;
+  color: var(--text-dark);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.profile-menu-item:hover:not(.read-only) {
+  background: #f8f9fa;
+}
+
+.profile-menu-item.read-only {
+  cursor: default;
+}
+
+.profile-menu-item.border-bottom {
+  border-bottom: 4px solid #f1f1f1;
+}
+
+.icon-teal {
+  color: var(--primary);
+}
+
+.layout-settings {
+  padding: 20px 25px;
+}
+
+.layout-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-mid);
+  margin-bottom: 15px;
+}
+
+.layout-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 14px;
+  color: var(--text-dark);
+  cursor: pointer;
+}
+
+.layout-checkbox input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary);
+}

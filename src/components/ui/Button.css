@@ -1,0 +1,190 @@
+/* src/components/ui/Button.css — Unified Button System */
+
+.app-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: inherit;
+  font-weight: 600;
+  line-height: 1;
+  border-radius: 4px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  outline: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+  white-space: nowrap;
+  user-select: none;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+.app-btn > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  line-height: inherit;
+}
+
+.app-btn svg {
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.app-btn:focus-visible {
+  box-shadow: 0 0 0 2px rgba(5, 131, 173, 0.35);
+}
+
+.app-btn:disabled,
+.app-btn[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ── Sizes ─────────────────────────────────────────────────────── */
+.app-btn-sm {
+  height: 28px;
+  padding: 0 12px;
+  font-size: 12px;
+}
+
+.app-btn-md {
+  height: 34px;
+  padding: 0 18px;
+  font-size: 13px;
+}
+
+.app-btn-lg {
+  height: 40px;
+  padding: 0 24px;
+  font-size: 14px;
+}
+
+.app-btn-icon {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 4px;
+}
+
+.app-btn-icon.app-btn-sm {
+  width: 24px;
+  height: 24px;
+}
+
+.app-btn-icon.app-btn-lg {
+  width: 34px;
+  height: 34px;
+}
+
+/* ── Variants ─────────────────────────────────────────────────── */
+.app-btn-primary {
+  background: var(--primary, #0583ad);
+  border-color: var(--primary, #0583ad);
+  color: #ffffff;
+}
+.app-btn-primary:hover:not(:disabled) {
+  filter: brightness(0.92);
+}
+.app-btn-primary:active:not(:disabled) {
+  filter: brightness(0.85);
+}
+
+.app-btn-outline {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #334155;
+}
+.app-btn-outline:hover:not(:disabled) {
+  background: #f8fafc;
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+.app-btn-outline:active:not(:disabled) {
+  background: #f1f5f9;
+}
+
+.app-btn-secondary {
+  background: #f1f5f9;
+  border-color: #e2e8f0;
+  color: #334155;
+}
+.app-btn-secondary:hover:not(:disabled) {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.app-btn-success {
+  background: #16a34a;
+  border-color: #16a34a;
+  color: #ffffff;
+}
+.app-btn-success:hover:not(:disabled) {
+  background: #15803d;
+}
+
+.app-btn-danger {
+  background: #ef4444;
+  border-color: #ef4444;
+  color: #ffffff;
+}
+.app-btn-danger:hover:not(:disabled) {
+  background: #dc2626;
+}
+
+.app-btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: #475569;
+}
+.app-btn-ghost:hover:not(:disabled) {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+/* Specialized Table Action Variants */
+.app-btn-edit {
+  background: #e0f2fe;
+  border-color: #bae6fd;
+  color: #0284c7;
+  padding: 4px;
+}
+.app-btn-edit:hover:not(:disabled) {
+  background: #bae6fd;
+  color: #0369a1;
+}
+
+.app-btn-delete {
+  background: #fee2e2;
+  border-color: #fecaca;
+  color: #dc2626;
+  padding: 4px;
+}
+.app-btn-delete:hover:not(:disabled) {
+  background: #fecaca;
+  color: #b91c1c;
+}
+
+/* ── Spinner ──────────────────────────────────────────────────── */
+.app-btn-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: app-btn-spin 0.65s linear infinite;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+@keyframes app-btn-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
