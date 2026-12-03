@@ -38,6 +38,6 @@ docs(readme): update local setup instructions
 
 ## Database Migrations
 
-- Numbered sequentially: `0044_description.sql`, `0045_...`
+- Numbered sequentially: `0047_description.sql`, `0048_...`
 - Never modify an existing migration that has been run on any environment
 - See `database/migrations/README.md` for the naming scheme

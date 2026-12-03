@@ -2,18 +2,18 @@
 
 ## Reporting a Vulnerability
 
-If you discover a security vulnerability in Medhavan ERP, please report it
-responsibly by emailing the maintainers directly. **Do not** create a public
-GitHub issue for security problems.
+If you discover a security vulnerability in **Medhavan Academic ERP**, please report it responsibly by contacting the maintainers directly. **Do not** open a public GitHub issue for security vulnerabilities or credential exposures.
 
-## Credentials & Secrets
+## Credentials & Secrets Management
 
-- **Never** commit `.env`, API keys, or database credentials to this repository.
-- Use `backend/.env.example` as a template; copy it to `backend/.env` locally.
-- Rotate `JWT_SECRET` and `COMM_ENCRYPTION_KEY` immediately if you suspect
-  they have been exposed.
+- **Never** commit `.env`, `backend/.env`, signing keystores (`*.keystore`, `*.jks`), `key.properties`, API keys, or database dumps to version control.
+- Copy [`.env.example`](.env.example) to `.env` and [`backend/.env.example`](backend/.env.example) to `backend/.env` for local development.
+- Generate cryptographically strong secrets (`node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`) for `JWT_SECRET` and `COMM_ENCRYPTION_KEY`.
+- Rotate `JWT_SECRET`, `COMM_ENCRYPTION_KEY`, and database/SMTP credentials immediately if exposure is suspected.
 
-## Known Security Hardening Items
+## Application Security Practices
 
-See the internal codebase audit report for a full list of security findings
-and their remediation status.
+- **Authentication & Authorization:** JWT-signed sessions verified via `backend/utils/authMiddleware.js` and role-based access guards (`backend/middleware/authorize.js`, `backend/utils/requireRole.js`).
+- **Input Validation:** Request payloads and query parameters validated with Zod (`backend/middleware/validate.js`).
+- **SQL Injection Prevention:** Parameterized `mysql2` queries throughout route handlers and services.
+- **Transport & Headers:** `helmet`, `cors`, and `express-rate-limit` configured in `backend/index.js`; stored SMTP/SMS credentials encrypted with AES-256 (`backend/utils/commCrypto.js`).

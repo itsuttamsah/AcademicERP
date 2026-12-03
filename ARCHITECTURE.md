@@ -32,21 +32,25 @@ Medhavan Academia is an enterprise-grade School & College Management System buil
 ## 📁 2. Directory Structure Conventions
 
 ### Frontend (`/src`)
-* `components/`: Global, reusable UI components (`ui/Button.jsx`, `DataTable.jsx`, `Modal.jsx`, `Navbar.jsx`).
-* `context/`: Application-wide React contexts (`ScheduleContext.jsx`, `ThemeContext.jsx`).
+* `components/`: Global, reusable UI components (`ui/Button.jsx`, `DataTable.jsx`, `ConfirmDialog.jsx`, `Navbar.tsx`).
+* `context/`: Application-wide React contexts (`ScheduleContext.jsx`).
 * `pages/`: Page containers organized strictly by domain:
   * `AcademicManagement/`: Classes, sections, subjects, academic years, student/teacher records.
   * `ExaminationManagement/`: Exam setup, seat plans, mark entries, tabulation charts.
-  * `FeeManagement/`: Fee item setup, fee plans, vouchers, receipts, ledger.
+  * `FeeManagement/`: Fee item setup, discounts, concessions, fines, vouchers, receipts, ledger.
   * `Attendance/`: Student & employee daily/exam attendance.
-  * `SystemConfig/`: General setup, user roles, security, year closing.
+  * `Communication/`: Announcements, templates, mailbox, feedback, helpdesk.
+  * `Transportation/`: Routes, stops, vehicles, student assignments, passes.
+  * `WebsiteManagement/`: School public website CMS.
+  * `SystemConfig/`: General setup, finance ledgers/vouchers, user roles, security, year closing.
+* `teacher/`, `student/`, `mobile/`: Dedicated portal apps for teachers, students, and mobile/Capacitor.
 * `services/` & `utils/`: API client instances, date converters (BS/AD), formatters.
 
 ### Backend (`/backend`)
-* `routes/`: Express route handlers grouped by domain (`academic/`, `exams/`, `fees/`, `students/`, `system/`, `auth/`).
-* `middleware/`: Reusable Express middleware (`validate.js`, `errorHandler.js`, `authMiddleware.js`).
-* `services/`: Complex business calculations (e.g. `feeCalculationService.js`, `journalPostingService.js`).
-* `utils/`: Helper utilities, date converters, PDF/Excel generators.
+* `routes/`: Express route handlers grouped by domain (`academic/`, `attendance/`, `auth/`, `communication/`, `exams/`, `fees/`, `finance/`, `schedule/`, `students/`, `system/`, `teacher_portal/`, `websitemanagement/`, plus `homework.js` and `transportation.js`).
+* `middleware/`: Reusable Express middleware (`validate.js`, `errorHandler.js`, `authorize.js`).
+* `services/`: Complex business calculations (e.g. `feeCalculationService.js`, `journalPostingService.js`, `groupBillService.js`, `rangeFineService.js`).
+* `utils/`: Auth middleware (`authMiddleware.js`, `requireRole.js`), crypto, date/attendance helpers, upload filters.
 * `mysqlClient.js`: Centralized MySQL connection pool with promise wrappers.
 
 ---
